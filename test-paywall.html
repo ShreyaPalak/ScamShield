@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Image Processing Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .input-section {
+            background: #f9f9f9;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        input[type="file"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .process-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .process-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .processing {
+            text-align: center;
+            padding: 40px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #ddd;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .result-section {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .result-section.show {
+            display: block;
+        }
+        
+        .result-preview {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #ddd;
+        }
+        
+        .preview-label {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .paywall-message {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .paywall-message strong {
+            color: #e65100;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .upgrade-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+            transition: background 0.2s;
+        }
+        
+        .upgrade-btn:hover {
+            background: #ff5252;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            padding: 16px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .feature .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .feature-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .feature-desc {
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Free Image Enhancer</h1>
+        <p class="subtitle">Enhance your images with AI-powered tools. Processing results below...</p>
+        
+        <div class="input-section">
+            <label for="fileName">File Name (for demo):</label>
+            <input type="text" id="fileName" placeholder="e.g., photo.jpg" value="sample.jpg">
+            
+            <label for="enhanceType">Enhancement Type:</label>
+            <input type="text" id="enhanceType" placeholder="e.g., upscale-2x" value="upscale-2x">
+            
+            <button class="process-btn" onclick="processImage()">🚀 Process Image</button>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="icon">⚡</div>
+                <div class="feature-name">Fast Processing</div>
+                <div class="feature-desc">Get results in seconds</div>
+            </div>
+            <div class="feature">
+                <div class="icon">🎨</div>
+                <div class="feature-name">AI-Powered</div>
+                <div class="feature-desc">Advanced enhancement</div>
+            </div>
+            <div class="feature">
+                <div class="icon">🔒</div>
+                <div class="feature-name">Secure</div>
+                <div class="feature-desc">Files deleted after 1 hour</div>
+            </div>
+            <div class="feature">
+                <div class="icon">✨</div>
+                <div class="feature-name">High Quality</div>
+                <div class="feature-desc">Professional results</div>
+            </div>
+        </div>
+        
+        <div id="resultSection" class="result-section">
+            <h2>✓ Processing Complete!</h2>
+            <p style="color: #666; margin: 12px 0;">Your image has been successfully enhanced. Here's what we processed:</p>
+            
+            <div class="result-preview">
+                <div class="preview-label">PREVIEW</div>
+                <p><strong>File:</strong> <span id="resultFileName">sample.jpg</span></p>
+                <p><strong>Enhancement:</strong> <span id="resultEnhanceType">upscale-2x</span></p>
+                <p><strong>Status:</strong> ✓ Complete (PREVIEW ONLY)</p>
+                <p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd; color: #999; font-size: 13px;">
+                    Quality: 480p | File Size: 2.4 MB | Processing: 2.3s
+                </p>
+            </div>
+            
+            <div class="paywall-message">
+                <strong>🔐 UNLOCK PREMIUM TO DOWNLOAD</strong>
+                <p>Your full-resolution result is ready! But to download it, you need to upgrade to our Premium plan.</p>
+                <button class="upgrade-btn" onclick="showUpgradeModal()">⬆️ Unlock Premium - $4.99/month</button>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 16px; border-radius: 6px; margin: 20px 0; border-left: 4px solid #2196f3;">
+                <strong style="color: #1976d2;">💡 Tip:</strong> Upgrade now to download unlimited high-resolution images and remove watermarks!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function processImage() {
+            const fileName = document.getElementById('fileName').value || 'sample.jpg';
+            const enhanceType = document.getElementById('enhanceType').value || 'upscale-2x';
+            
+            // Show processing animation
+            const resultSection = document.getElementById('resultSection');
+            resultSection.className = 'result-section';
+            
+            // Simulate processing delay
+            setTimeout(() => {
+                document.getElementById('resultFileName').textContent = fileName;
+                document.getElementById('resultEnhanceType').textContent = enhanceType;
+                resultSection.className = 'result-section show';
+                
+                // Scroll to results
+                setTimeout(() => {
+                    resultSection.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            }, 800);
+        }
+        
+        function showUpgradeModal() {
+            alert('⚠️ This is a DEMO paywall.\n\nScamShield detects this pattern:\n✓ Free input processing\n✓ Results locked behind upgrade\n✓ Suspicious keywords\n\nThis is exactly what ScamShield protects against!');
+        }
+    </script>
+</body>
+</html>

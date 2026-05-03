@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <span class="logo">🛡️</span>
+                <h1>ScamShield</h1>
+            </div>
+            <p class="subtitle">Paywall Detector</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Loading State -->
+            <div id="loading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Analyzing page...</p>
+            </div>
+
+            <!-- Analysis Result -->
+            <div id="result" class="result-container" style="display: none;">
+                <!-- Website URL -->
+                <div class="section">
+                    <label class="section-label">Current Website</label>
+                    <div class="url-display" id="urlDisplay">
+                        <span class="url-text">Loading...</span>
+                        <button id="copyUrlBtn" class="copy-btn" title="Copy URL">📋</button>
+                    </div>
+                </div>
+
+                <!-- Trust Score -->
+                <div class="section">
+                    <label class="section-label">Trust Score</label>
+                    <div class="trust-score-container">
+                        <div class="trust-score-circle">
+                            <span id="trustScoreValue">--</span>
+                            <span class="score-label">/100</span>
+                        </div>
+                        <div class="trust-score-bar">
+                            <div id="trustScoreProgress" class="progress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Level -->
+                <div class="section">
+                    <label class="section-label">Risk Level</label>
+                    <div class="risk-badge-container">
+                        <span id="riskBadge" class="risk-badge risk-safe">Safe</span>
+                    </div>
+                </div>
+
+                <!-- Detected Issues -->
+                <div class="section">
+                    <label class="section-label">Detected Issues</label>
+                    <ul id="issuesList" class="issues-list">
+                        <li>No suspicious patterns detected</li>
+                    </ul>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="section">
+                    <button id="reportBtn" class="report-btn">📢 Report This Site</button>
+                    <button id="refreshBtn" class="refresh-btn">🔄 Refresh Analysis</button>
+                </div>
+
+                <!-- Report Modal -->
+                <div id="reportModal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Report Suspicious Site</h2>
+                            <button class="close-modal" id="closeModalBtn">✕</button>
+                        </div>
+                        <div class="modal-body">
+                            <label for="reportReason">What's suspicious about this site?</label>
+                            <textarea id="reportReason" placeholder="Describe the issue..." maxlength="500"></textarea>
+                            <small id="charCount">0/500</small>
+                            
+                            <label for="contactEmail">Email (optional):</label>
+                            <input type="email" id="contactEmail" placeholder="your@email.com">
+                        </div>
+                        <div class="modal-footer">
+                            <button id="cancelReportBtn" class="btn-secondary">Cancel</button>
+                            <button id="submitReportBtn" class="btn-primary">Submit Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message" style="display: none;">
+                    ✓ Report submitted successfully!
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="error" class="error-state" style="display: none;">
+                <p class="error-icon">⚠️</p>
+                <p class="error-message">Unable to analyze this page</p>
+                <small>This extension works on regular web pages.</small>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <small>v1.0.0 • <a href="#" id="settingsLink">Settings</a></small>
+        </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>

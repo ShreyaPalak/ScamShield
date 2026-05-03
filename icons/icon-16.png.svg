@@ -1,0 +1,10 @@
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="64" fill="#667eea"/>
+  
+  <!-- Shield -->
+  <path d="M 64 20 L 40 35 L 40 60 Q 40 85 64 100 Q 88 85 88 60 L 88 35 Z" fill="white" stroke="white" stroke-width="2"/>
+  
+  <!-- Checkmark inside shield -->
+  <path d="M 56 70 L 62 76 L 74 54" fill="none" stroke="#667eea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

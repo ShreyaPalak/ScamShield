@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "ScamShield - Paywall Detector",
+  "version": "1.0.0",
+  "description": "Detect deceptive 'free tool' websites that hide results behind paywalls",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ScamShield - Check this site"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/ES.svg"
+  }
+}
